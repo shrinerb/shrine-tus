@@ -16,7 +16,7 @@ describe Shrine::Storage::Tus do
   describe "#upload" do
     it "replaces the id with an URL" do
       io = OpenStruct.new(url: "http://tus-server.org/files/8c295d6c83")
-      @storage.upload(io, id = "foo")
+      @storage.upload(io, id = "foo".dup)
       assert_equal "http://tus-server.org/files/8c295d6c83", id
     end
   end
