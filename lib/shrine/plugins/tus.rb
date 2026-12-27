@@ -11,7 +11,7 @@ class Shrine
           data = data.dup
           data = JSON.parse(data) if data.is_a?(String)
 
-          if URI.regexp =~ (data["id"] || data[:id])
+          if URI::DEFAULT_PARSER.make_regexp =~ (data["id"] || data[:id])
             id         = data.delete("id") || data.delete(:id)
             data["id"] = tus_url_to_storage_id(id, cache.storage)
           end
